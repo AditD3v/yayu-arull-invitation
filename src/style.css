@@ -1,0 +1,1709 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&display=swap");
+
+@import "tailwindcss";
+
+:root {
+  font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+
+  background: #f4e7d2;
+  color: #252b19;
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overscroll-behavior-x: none;
+}
+
+body {
+  margin: 0;
+  min-width: 280px;
+  overflow-x: hidden;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid #b49b68;
+  outline-offset: 3px;
+}
+
+img,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.wedding-app {
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --page-height: 100svh;
+
+  position: relative;
+
+  width: 100%;
+
+  min-height: 100vh;
+  min-height: 100svh;
+
+  color: var(--text-color);
+
+  background: radial-gradient(ellipse at center, #fff9ef, #f1e4cf 60%, #ded0b8);
+}
+
+.invitation {
+  position: relative;
+
+  width: 100%;
+  max-width: var(--width);
+
+  margin: 0 auto;
+
+  padding-bottom: calc(var(--nav-height) + var(--safe-bottom));
+
+  background: var(--background-color);
+
+  overflow: hidden;
+
+  box-shadow: 0 0 60px #30391e20;
+}
+
+.invitation > section {
+  width: 100%;
+  margin: 0;
+}
+
+.media-section {
+  position: relative;
+  isolation: isolate;
+
+  display: block;
+
+  width: 100%;
+
+  height: 100vh;
+  height: 100svh;
+
+  min-height: 100vh;
+  min-height: 100svh;
+
+  margin: 0;
+  padding: 0;
+
+  background-color: var(--background-color);
+  background-image: var(--wedding-background);
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  overflow: hidden;
+
+  scroll-margin-top: 0;
+}
+
+.media-wrapper {
+  position: absolute;
+  inset: 0;
+
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  margin: 0;
+  padding: 0;
+
+  overflow: hidden;
+
+  container-type: inline-size;
+}
+
+.media-video {
+  position: absolute;
+  inset: 0;
+
+  display: block;
+
+  width: 100%;
+  height: 100%;
+  max-width: none;
+
+  object-fit: cover;
+  object-position: center;
+
+  opacity: 0;
+
+  pointer-events: none;
+
+  transition: opacity 0.4s ease;
+}
+
+.media-video.video-ready {
+  opacity: 1;
+}
+
+.video-loading {
+  position: absolute;
+  inset: 0;
+
+  display: grid;
+  place-items: center;
+}
+
+.loading-spinner {
+  width: 30px;
+  height: 30px;
+
+  border: 2px solid #b49b6840;
+  border-top-color: #30391e;
+
+  border-radius: 50%;
+
+  animation: spin 0.8s linear infinite;
+}
+
+.video-error {
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+
+  padding: 25px;
+
+  background: #fff8ebed;
+  color: var(--text-color);
+
+  text-align: center;
+  overflow-y: auto;
+}
+
+.video-error h2 {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.video-error p {
+  font-size: 17px;
+}
+
+.video-error small {
+  font-size: 13px;
+}
+
+.opening {
+  position: fixed;
+
+  z-index: 50;
+
+  top: 0;
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  display: block;
+
+  width: 100%;
+  max-width: var(--width);
+
+  height: 100vh;
+  height: 100svh;
+
+  margin: 0;
+  padding: 0;
+
+  background-color: #30391e;
+  background-image: var(--wedding-background);
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  overflow: hidden;
+}
+
+.opening-media {
+  position: relative;
+
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  margin: 0;
+  padding: 0;
+
+  overflow: hidden;
+
+  container-type: inline-size;
+}
+
+.opening-video {
+  position: absolute;
+  inset: 0;
+
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  max-width: none;
+
+  object-fit: cover;
+  object-position: center;
+
+  pointer-events: none;
+}
+
+.opening-gradient {
+  position: absolute;
+  inset: 0;
+
+  z-index: 2;
+
+  background: linear-gradient(
+    to bottom,
+    transparent 60%,
+    #18200e20 70%,
+    #18200e70 85%,
+    #18200eac 100%
+  );
+
+  pointer-events: none;
+}
+
+.opening-fallback {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 12px;
+
+  padding: 35px 25px;
+
+  text-align: center;
+
+  background: #30391e;
+  color: #fff8eb;
+
+  min-height: 100%;
+}
+
+.opening-fallback h2 {
+  font-family: "Great Vibes", cursive;
+  font-size: 45px;
+}
+
+.opening-fallback-image {
+  display: block;
+
+  width: 100%;
+  max-height: 43svh;
+
+  object-fit: contain;
+  object-position: center;
+}
+
+.opening-panel {
+  position: absolute;
+
+  z-index: 5;
+
+  transform: translate(-50%, -50%);
+
+  padding: 10px 5px;
+
+  color: #fff8eb;
+
+  text-align: center;
+
+  text-shadow: 0 2px 8px #00000080;
+
+  animation: fade-in 1.3s ease;
+}
+
+.guest-prefix {
+  font-size: clamp(11px, 3.4cqw, 16px);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.guest-name {
+  margin: 7px 0 15px;
+
+  font-size: clamp(18px, 6cqw, 30px);
+  font-weight: 700;
+
+  line-height: 1.15;
+
+  overflow-wrap: anywhere;
+}
+
+.opening-button {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 7px;
+
+  min-height: 42px;
+
+  padding: 9px 22px;
+
+  border: 1px solid #d2bc8b;
+  border-radius: 999px;
+
+  background: #30391e;
+  color: #fff8eb;
+
+  font-size: clamp(12px, 3.6cqw, 16px);
+  font-weight: 700;
+
+  box-shadow: 0 5px 14px #00000030;
+
+  transition: background-color 0.2s ease;
+}
+
+.opening-button:hover {
+  background: #505b35;
+}
+
+.opening-button svg {
+  flex-shrink: 0;
+}
+
+.countdown-overlay {
+  position: absolute;
+
+  z-index: 5;
+
+  transform: translate(-50%, -50%);
+
+  color: #30391e;
+
+  text-align: center;
+}
+
+.countdown-label {
+  margin-bottom: 6px;
+
+  font-size: clamp(11px, 3.5cqw, 17px);
+  font-weight: 700;
+
+  color: #30391e;
+}
+
+.countdown {
+  display: flex;
+
+  width: 100%;
+  max-width: 280px;
+
+  gap: 4px;
+
+  margin: 0 auto;
+
+  color: #fff8eb;
+}
+
+.countdown-item {
+  flex: 1;
+
+  min-width: 0;
+
+  padding: 8px 3px;
+
+  border: 1px solid #c1a36b;
+  border-radius: 7px;
+
+  background: var(--primary-color);
+
+  text-align: center;
+
+  line-height: 1;
+}
+
+.countdown-item strong {
+  display: block;
+
+  font-size: clamp(15px, 4.6cqw, 23px);
+  font-weight: 600;
+
+  font-variant-numeric: tabular-nums;
+}
+
+.countdown-item small {
+  display: block;
+
+  margin-top: 4px;
+
+  font-size: clamp(9px, 2.5cqw, 12px);
+}
+
+.maps-button {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 6px;
+
+  min-height: 36px;
+
+  padding: 8px 14px;
+
+  border: 1px solid #c1a36b;
+  border-radius: 999px;
+
+  background: var(--primary-color);
+  color: var(--button-text);
+
+  font-size: 15px;
+  font-weight: 700;
+
+  text-align: center;
+  text-decoration: none;
+
+  transition: background-color 0.2s ease;
+}
+
+.maps-button:hover {
+  background: var(--secondary-color);
+}
+
+.maps-button svg {
+  flex-shrink: 0;
+}
+
+.maps-overlay {
+  position: absolute;
+
+  z-index: 5;
+
+  transform: translate(-50%, -50%);
+
+  padding: 7px;
+
+  font-size: clamp(11px, 3.4cqw, 15px);
+}
+
+.native-section {
+  position: relative;
+  isolation: isolate;
+
+  width: 100%;
+
+  min-height: 100vh;
+  min-height: 100svh;
+
+  padding: 45px 24px calc(var(--nav-height) + var(--safe-bottom) + 35px);
+
+  background-color: var(--background-color);
+  background-image: var(--wedding-background);
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  color: var(--text-color);
+}
+
+.native-content {
+  width: 100%;
+  max-width: 400px;
+
+  margin: 0 auto;
+}
+
+.section-title {
+  margin: 0 0 25px;
+
+  font-family: "Great Vibes", "Brush Script MT", cursive;
+
+  font-size: clamp(32px, 9vw, 45px);
+  font-weight: 400;
+
+  line-height: 1.3;
+
+  text-align: center;
+
+  color: #30391e;
+
+  text-shadow: 0 2px 6px #ffffff50;
+}
+
+.action {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  min-height: 43px;
+
+  padding: 11px 20px;
+
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+
+  background: var(--button-color);
+  color: var(--button-text);
+
+  font-size: 16px;
+  font-weight: 700;
+
+  transition: background-color 0.2s ease;
+}
+
+.action:hover:not(:disabled) {
+  background: var(--secondary-color);
+}
+
+.wedding-gallery-section {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+}
+
+.wedding-gallery-content {
+  width: 100%;
+  max-width: 480px;
+
+  margin: 0 auto;
+}
+
+.wedding-gallery-grid {
+  display: grid;
+
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  width: 100%;
+
+  gap: 6px;
+}
+
+.wedding-gallery-item {
+  position: relative;
+
+  display: block;
+
+  width: 100%;
+
+  aspect-ratio: 2 / 3;
+
+  overflow: hidden;
+
+  padding: 0;
+
+  border: 1px solid #b49b68;
+  border-radius: 7px;
+
+  background: #e8dbc4;
+
+  transition: opacity 0.2s ease;
+}
+
+.wedding-gallery-item:hover {
+  opacity: 0.85;
+}
+
+.wedding-gallery-item img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+
+  user-select: none;
+}
+
+.gallery-lightbox {
+  position: fixed;
+  inset: 0;
+
+  width: 100vw;
+
+  height: 100vh;
+  height: 100svh;
+
+  max-width: none;
+  max-height: none;
+
+  padding: 55px 40px;
+
+  margin: 0;
+
+  border: none;
+
+  background: #000000f5;
+
+  overflow: hidden;
+
+  color: #ffffff;
+}
+
+.gallery-lightbox[open] {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  animation: fade-in 0.25s ease;
+}
+
+.gallery-lightbox::backdrop {
+  background: #000000ed;
+}
+
+.lightbox-image {
+  width: auto;
+  height: auto;
+
+  max-width: 100%;
+  max-height: 100%;
+
+  object-fit: contain;
+
+  user-select: none;
+
+  animation: fade-in 0.2s ease;
+}
+
+.lightbox-close {
+  position: absolute;
+
+  top: calc(15px + env(safe-area-inset-top, 0px));
+
+  right: 15px;
+
+  z-index: 2;
+
+  display: grid;
+  place-items: center;
+
+  width: 42px;
+  height: 42px;
+
+  border: 1px solid #ffffff35;
+  border-radius: 50%;
+
+  background: #ffffff18;
+  color: #ffffff;
+}
+
+.lightbox-navigation {
+  position: absolute;
+
+  top: 50%;
+
+  transform: translateY(-50%);
+
+  z-index: 2;
+
+  display: grid;
+  place-items: center;
+
+  width: 38px;
+  height: 44px;
+
+  border: 1px solid #ffffff25;
+  border-radius: 8px;
+
+  background: #00000070;
+  color: #ffffff;
+}
+
+.lightbox-prev {
+  left: 6px;
+}
+
+.lightbox-next {
+  right: 6px;
+}
+
+.lightbox-counter {
+  position: absolute;
+
+  left: 50%;
+
+  bottom: calc(15px + env(safe-area-inset-bottom, 0px));
+
+  transform: translateX(-50%);
+
+  padding: 5px 16px;
+
+  background: #ffffff15;
+
+  border-radius: 999px;
+
+  font-size: 14px;
+}
+
+.wedding-gift-section {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  padding-top: 55px;
+}
+
+.wedding-gift-content {
+  display: flex;
+
+  flex-direction: column;
+  align-items: center;
+
+  width: 100%;
+  max-width: 400px;
+
+  margin: 0 auto;
+
+  text-align: center;
+}
+
+.wedding-gift-content > div {
+  width: 100%;
+}
+
+.wedding-gift-description {
+  max-width: 340px;
+
+  margin: 0 auto 28px;
+
+  font-size: 17px;
+  font-weight: 600;
+
+  line-height: 1.65;
+
+  text-align: center;
+
+  color: #30391e;
+}
+
+.gift-toggle-button {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  min-height: 43px;
+
+  padding: 10px 20px;
+
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+
+  background: #30391e;
+  color: var(--button-text);
+
+  font-size: 15px;
+  font-weight: 700;
+
+  transition: background-color 0.2s ease;
+}
+
+.gift-toggle-button:hover {
+  background: var(--secondary-color);
+}
+
+.wedding-gift-details {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 25px;
+
+  width: 100%;
+
+  margin-top: 25px;
+
+  padding: 25px 18px;
+
+  border: 1px solid #b49b6870;
+  border-radius: 20px;
+
+  background: #fff8eb85;
+
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+
+  animation: fade-in 0.35s ease;
+}
+
+.bank-account-group {
+  width: 100%;
+}
+
+.bank-heading {
+  margin-bottom: 12px;
+
+  font-size: 18px;
+  font-weight: 700;
+
+  letter-spacing: 2px;
+
+  text-align: center;
+
+  color: #30391e;
+}
+
+.bank-account-card {
+  width: 100%;
+  max-width: 320px;
+
+  min-height: 185px;
+
+  margin: 0 auto;
+
+  padding: 20px 18px;
+
+  border: 1px solid #b49b68;
+  border-radius: 18px;
+
+  background: linear-gradient(135deg, #657046 0%, #404a2b 45%, #222b16 100%);
+
+  box-shadow: 0 7px 18px #30391e25;
+
+  color: #fff8eb;
+
+  text-align: left;
+}
+
+.bank-card-header {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 8px;
+
+  margin-bottom: 14px;
+}
+
+.bank-card-header strong {
+  font-size: 23px;
+  font-weight: 700;
+
+  letter-spacing: 1px;
+
+  color: #fff8eb;
+}
+
+.bank-card-chip {
+  display: flex;
+
+  flex-direction: column;
+
+  flex-shrink: 0;
+
+  width: 33px;
+  height: 25px;
+
+  border: 1px solid #e7d5ac;
+  border-radius: 5px;
+
+  overflow: hidden;
+
+  background: linear-gradient(135deg, #f2deb3, #b49b68);
+}
+
+.bank-card-chip span {
+  position: relative;
+
+  flex: 1;
+
+  border-bottom: 1px solid #8f7849;
+}
+
+.bank-card-chip span::after {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  bottom: 0;
+  left: 38%;
+
+  width: 24%;
+
+  border-left: 1px solid #8f7849;
+  border-right: 1px solid #8f7849;
+}
+
+.bank-card-chip span:last-child {
+  border-bottom: 0;
+}
+
+.bank-account-information {
+  margin-bottom: 12px;
+}
+
+.bank-label {
+  margin-bottom: 4px;
+
+  font-size: 13px;
+  font-weight: 500;
+
+  color: #e7d5ac;
+}
+
+.bank-number {
+  font-size: 19px;
+  font-weight: 700;
+
+  letter-spacing: 0.5px;
+
+  font-variant-numeric: tabular-nums;
+
+  overflow-wrap: anywhere;
+}
+
+.bank-account-bottom {
+  display: flex;
+
+  align-items: flex-end;
+  justify-content: space-between;
+
+  gap: 10px;
+}
+
+.bank-account-owner {
+  flex: 1;
+
+  min-width: 0;
+}
+
+.bank-owner-name {
+  font-size: 13px;
+  font-weight: 700;
+
+  line-height: 1.5;
+
+  overflow-wrap: anywhere;
+}
+
+.bank-copy-button,
+.gift-address-copy {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  gap: 5px;
+
+  padding: 8px 12px;
+
+  border: 1px solid #b49b68;
+  border-radius: 10px;
+
+  background: #c1a36b;
+  color: #252b19;
+
+  font-size: 13px;
+  font-weight: 700;
+
+  transition: background-color 0.2s ease;
+}
+
+.bank-copy-button:hover,
+.gift-address-copy:hover {
+  background: #e0c58d;
+}
+
+.gift-address-card {
+  display: flex;
+
+  flex-direction: column;
+  align-items: center;
+
+  gap: 12px;
+
+  padding: 22px 10px 8px;
+
+  border-top: 1px solid #b49b6850;
+
+  text-align: center;
+}
+
+.gift-address-card > svg {
+  color: #30391e;
+}
+
+.gift-address-card h3 {
+  font-size: 18px;
+  font-weight: 700;
+
+  color: #30391e;
+}
+
+.gift-address-card p {
+  font-size: 16px;
+
+  line-height: 1.6;
+
+  color: #505b35;
+}
+
+.gift-copy-notice {
+  min-height: 18px;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  color: #30391e;
+
+  text-align: center;
+}
+
+.gift-thank-you {
+  margin-top: 25px;
+
+  font-size: 16px;
+  font-style: italic;
+
+  color: #505b35;
+
+  text-align: center;
+}
+
+.rsvp-section {
+  padding-top: 45px;
+}
+
+.rsvp-title {
+  max-width: 350px;
+
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.rsvp-form {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 14px;
+}
+
+.rsvp-form label {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 5px;
+
+  font-size: 16px;
+  font-weight: 700;
+
+  color: #30391e;
+}
+
+.rsvp-form input,
+.rsvp-form select,
+.rsvp-form textarea {
+  width: 100%;
+
+  padding: 11px 13px;
+
+  border: 1px solid #b49b6890;
+  border-radius: 7px;
+
+  background: var(--input-background);
+  color: var(--input-text);
+
+  font-size: 16px;
+  font-weight: 500;
+
+  outline-offset: 2px;
+}
+
+.rsvp-form input:focus,
+.rsvp-form select:focus,
+.rsvp-form textarea:focus {
+  outline: 1px solid #505b35;
+}
+
+.rsvp-form input::placeholder,
+.rsvp-form textarea::placeholder {
+  color: #777767;
+}
+
+.rsvp-form input:disabled,
+.rsvp-form select:disabled,
+.rsvp-form textarea:disabled {
+  opacity: 0.6;
+
+  cursor: not-allowed;
+}
+
+.rsvp-form textarea {
+  min-height: 105px;
+
+  resize: vertical;
+}
+
+.rsvp-submit {
+  width: 100%;
+
+  margin-top: 5px;
+}
+
+.rsvp-setup-note {
+  margin-top: 12px;
+
+  text-align: center;
+
+  font-size: 13px;
+
+  color: #505b35;
+}
+
+.rsvp-notice {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  padding: 13px 15px;
+
+  margin-top: 15px;
+
+  border-radius: 8px;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  line-height: 1.5;
+
+  text-align: center;
+}
+
+.rsvp-notice svg {
+  flex-shrink: 0;
+}
+
+.rsvp-success {
+  border: 1px solid #628b6d80;
+
+  background: #e1eddb;
+  color: #285a3b;
+}
+
+.rsvp-error {
+  border: 1px solid #a84d5880;
+
+  background: #f5e0e0;
+  color: #8c253a;
+}
+
+.wishes-heading {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 10px;
+
+  margin-top: 45px;
+  margin-bottom: 20px;
+
+  color: #30391e;
+}
+
+.wishes-heading .section-title {
+  margin: 0;
+}
+
+.wishes-heading svg {
+  flex-shrink: 0;
+}
+
+.wishes-toolbar {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 10px;
+
+  margin-bottom: 15px;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  color: #30391e;
+}
+
+.wishes-refresh {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 6px;
+
+  padding: 6px 12px;
+
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+
+  background: var(--secondary-color);
+  color: var(--button-text);
+
+  font-size: 12px;
+}
+
+.wishes-list {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 12px;
+
+  max-height: 350px;
+
+  overflow-y: auto;
+
+  overscroll-behavior-y: contain;
+
+  padding-right: 3px;
+
+  scrollbar-width: thin;
+  scrollbar-color: #b49b68 transparent;
+}
+
+.wishes-loading,
+.wishes-error {
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+
+  min-height: 120px;
+
+  padding: 20px;
+
+  color: #30391e;
+
+  font-size: 14px;
+
+  text-align: center;
+}
+
+.wishes-error .action {
+  min-height: 35px;
+
+  padding: 7px 14px;
+
+  font-size: 13px;
+}
+
+.empty-wishes {
+  padding: 15px 8px;
+
+  font-size: 15px;
+
+  text-align: center;
+
+  color: #505b35;
+}
+
+.wish {
+  padding: 15px;
+
+  border: 1px solid #b49b6870;
+  border-radius: 10px;
+
+  background: #fffdf7ed;
+
+  color: var(--input-text);
+
+  overflow-wrap: anywhere;
+}
+
+.wish-header {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  flex-wrap: wrap;
+
+  gap: 5px;
+}
+
+.wish-header strong {
+  font-size: 17px;
+
+  color: var(--primary-color);
+}
+
+.attendance {
+  padding: 3px 8px;
+
+  border-radius: 999px;
+
+  background: #eee5e5;
+  color: #684650;
+
+  font-size: 12px;
+}
+
+.attendance.attending {
+  color: #285a3b;
+
+  background: #e0efdf;
+}
+
+.wish p {
+  margin-top: 8px;
+
+  font-size: 16px;
+
+  line-height: 1.5;
+
+  white-space: pre-wrap;
+
+  overflow-wrap: anywhere;
+}
+
+.wish small {
+  display: block;
+
+  margin-top: 8px;
+
+  font-size: 12px;
+
+  opacity: 0.65;
+}
+
+.bottom-nav {
+  position: fixed;
+
+  z-index: 20;
+
+  left: 50%;
+  bottom: 0;
+
+  transform: translateX(-50%);
+
+  width: 100%;
+  max-width: var(--width);
+
+  height: calc(var(--nav-height) + var(--safe-bottom));
+
+  display: flex;
+
+  align-items: center;
+  justify-content: space-around;
+
+  padding: 5px 3px calc(5px + var(--safe-bottom));
+
+  border-top: 1px solid rgba(193, 163, 107, 0.5);
+
+  background: rgba(35, 44, 23, 0.72);
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  color: var(--navigation-text);
+}
+
+.bottom-nav button {
+  display: flex;
+
+  flex: 1;
+
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 4px;
+
+  min-width: 0;
+
+  padding: 0;
+
+  color: var(--navigation-text);
+}
+
+.nav-icon {
+  display: grid;
+  place-items: center;
+
+  width: 31px;
+  height: 31px;
+
+  border-radius: 50%;
+
+  background: #ffffff12;
+
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.nav-label {
+  font-size: 11px;
+  font-weight: 600;
+
+  line-height: 1.1;
+
+  white-space: nowrap;
+}
+
+.bottom-nav button[aria-current] .nav-icon {
+  background: #c1a36b;
+
+  color: #30391e;
+
+  box-shadow: inset 0 0 0 1px #e7d5ac80;
+}
+
+.bottom-nav button[aria-current] .nav-label {
+  color: var(--active-color);
+}
+
+.music-control {
+  position: fixed;
+
+  z-index: 21;
+
+  right: max(14px, calc((100vw - var(--width)) / 2 + 14px));
+
+  bottom: calc(var(--nav-height) + var(--safe-bottom) + 13px);
+
+  display: grid;
+  place-items: center;
+
+  width: 40px;
+  height: 40px;
+
+  border: 1px solid #c1a36b;
+  border-radius: 50%;
+
+  background: var(--primary-color);
+  color: var(--button-text);
+
+  box-shadow: 0 4px 14px #30391e40;
+}
+
+.audio-note {
+  position: fixed;
+
+  z-index: 21;
+
+  left: 50%;
+
+  bottom: calc(var(--nav-height) + var(--safe-bottom) + 18px);
+
+  transform: translateX(-50%);
+
+  width: max-content;
+  max-width: min(65vw, 260px);
+
+  padding: 6px 10px;
+
+  border-radius: 6px;
+
+  background: #30391eed;
+  color: #fff8eb;
+
+  font-size: 12px;
+
+  text-align: center;
+
+  pointer-events: none;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes section-fade {
+  from {
+    opacity: 0.65;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes content-enter {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .media-section.entered .media-wrapper {
+    animation: section-fade 1.3s ease both;
+  }
+
+  .native-entered .native-content,
+  .native-entered .wedding-gallery-content,
+  .native-entered .wedding-gift-content {
+    animation: content-enter 1.3s ease both;
+  }
+}
+
+@media (max-width: 360px) {
+  .native-section {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .wedding-gallery-grid {
+    gap: 4px;
+  }
+
+  .wedding-gallery-item {
+    border-radius: 5px;
+  }
+
+  .wedding-gift-details {
+    padding: 20px 12px;
+  }
+
+  .bank-account-card {
+    padding: 16px 12px;
+  }
+
+  .bank-number {
+    font-size: 16px;
+  }
+
+  .bank-copy-button {
+    padding: 7px 9px;
+  }
+
+  .nav-icon {
+    width: 27px;
+    height: 27px;
+  }
+
+  .nav-icon svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .nav-label {
+    font-size: 9px;
+  }
+
+  .opening-panel {
+    padding: 8px 3px;
+  }
+
+  .opening-button {
+    padding: 7px 16px;
+  }
+
+  .countdown-item {
+    padding: 7px 2px;
+  }
+}
+
+@media (max-height: 600px) {
+  .opening-panel {
+    padding: 5px 3px;
+  }
+
+  .guest-name {
+    margin: 4px 0 8px;
+
+    font-size: 20px;
+  }
+
+  .opening-button {
+    min-height: 34px;
+
+    padding: 6px 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+
+    transition: none !important;
+
+    scroll-behavior: auto !important;
+  }
+}
