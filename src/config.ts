@@ -291,11 +291,7 @@ export const wedding = {
     } as Record<string, string>,
   },
 
-  gallery: [
-    "/assets/images/gallery/gallery-01.jpg",
-    "/assets/images/gallery/gallery-02.jpg",
-    "/assets/images/gallery/gallery-03.png",
-  ] as string[],
+  gallery: [] as string[],
 
   accounts: [
     {

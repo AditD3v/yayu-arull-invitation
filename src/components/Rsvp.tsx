@@ -359,8 +359,8 @@ export default function Rsvp({
                 {notice && (
                     <div
                         className={`rsvp-notice ${success
-                                ? "rsvp-success"
-                                : "rsvp-error"
+                            ? "rsvp-success"
+                            : "rsvp-error"
                             }`}
                         role="status"
                     >
